@@ -12,8 +12,15 @@ async function readJson(response) {
   try {
     return await response.json()
   } catch {
-    throw new Error('The poll API is unavailable. Start it with “npm run api” in a terminal.')
+    throw new Error('The poll API returned an invalid response. Check the deployed API function.')
   }
+}
+
+function getUnavailableMessage() {
+  const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  return isLocal
+    ? 'Cannot connect to the poll API. Start it with “npm run api” in a terminal.'
+    : 'Cannot connect to the deployed poll API. Check the Vercel function logs.'
 }
 
 function updateSubmitButton() {
@@ -44,8 +51,10 @@ async function loadResults() {
     if (!response.ok) throw new Error(result.error || 'Poll results are unavailable.')
 
     updateSubmitButton()
-  } catch {
-    feedback.textContent = 'The poll API is unavailable. Start it with “npm run api” in a terminal. You can still choose a rating.'
+  } catch (error) {
+    feedback.textContent = error instanceof TypeError
+      ? `${getUnavailableMessage()} You can still choose a rating.`
+      : `${error.message} You can still choose a rating.`
   }
 }
 
@@ -76,7 +85,7 @@ form.addEventListener('submit', async (event) => {
     window.location.assign('/thank-you.html')
   } catch (error) {
     feedback.textContent = error instanceof TypeError
-      ? 'Cannot connect to the poll API. Start it with “npm run api” in a terminal.'
+      ? getUnavailableMessage()
       : error.message
   } finally {
     saving = false
