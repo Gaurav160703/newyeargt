@@ -28,6 +28,7 @@ export default defineConfig({
         main: resolve(process.cwd(), 'index.html'),
         importantMessage: resolve(process.cwd(), 'important-message.html'),
         thankYou: resolve(process.cwd(), 'thank-you.html'),
+        admin: resolve(process.cwd(), 'admin.html'),
       },
     },
   },

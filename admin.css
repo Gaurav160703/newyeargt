@@ -1,0 +1,43 @@
+:root {
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #354649;
+  background: #faf8f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.admin-shell { width: min(100% - 32px, 1050px); margin: 0 auto; padding: 48px 0; }
+.admin-header { margin-bottom: 24px; }
+.admin-kicker { margin: 0 0 8px; color: #6f978d; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.admin-header h1 { margin: 0; color: #253b3e; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(32px, 7vw, 48px); }
+.admin-header > p:last-child { color: #687875; }
+.admin-panel { padding: clamp(18px, 4vw, 32px); border: 1px solid #e8e1d4; border-radius: 16px; background: #fffdf8; box-shadow: 0 14px 36px rgba(49,72,75,.08); }
+.admin-panel[hidden] { display: none; }
+#login-form { display: grid; gap: 12px; max-width: 420px; }
+#login-form label { font-weight: 600; }
+#login-form input { min-height: 46px; padding: 10px 12px; border: 1px solid #c8d3cd; border-radius: 8px; color: #354649; background: #fff; }
+.admin-panel button { min-height: 42px; padding: 8px 16px; border: 0; border-radius: 8px; color: #fff; background: #58786e; font-weight: 600; }
+.admin-panel button:hover { background: #48665d; }
+.admin-toolbar, .admin-toolbar > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.admin-toolbar { margin-bottom: 8px; }
+.admin-toolbar p { margin: 0; font-weight: 600; }
+.admin-panel .button-secondary { color: #354649; background: #e9eee8; }
+#admin-status { min-height: 24px; color: #526e64; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 12px 10px; border-bottom: 1px solid #e8e1d4; vertical-align: top; }
+th { color: #253b3e; font-size: 13px; white-space: nowrap; }
+td { font-size: 14px; }
+td:nth-child(3) { min-width: 240px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.load-more { display: block; margin: 18px auto 0; }
+
+@media (max-width: 560px) {
+  .admin-shell { padding: 28px 0; }
+  .admin-toolbar { align-items: flex-start; flex-direction: column; }
+  .admin-toolbar > div { width: 100%; }
+}

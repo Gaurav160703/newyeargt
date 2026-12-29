@@ -7,6 +7,8 @@
     "dev": "concurrently -k -n api,web \"node server.js\" \"vite --bypass-lock\"",
     "api": "node server.js",
     "build": "vite build",
+    "migrate:sqlite:check": "node scripts/migrate-sqlite-to-neon.js",
+    "migrate:sqlite": "node --env-file=.env.local scripts/migrate-sqlite-to-neon.js",
     "preview": "vite preview",
     "start": "node server.js"
   },
