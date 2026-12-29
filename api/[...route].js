@@ -54,22 +54,28 @@ export default async function handler(request, response) {
       return response.json(await getPollResults(sql))
     }
 
-    const { rating, website = '' } = request.body || {}
+    const { rating, message = '', website = '' } = request.body || {}
     if (website) return response.status(400).json({ error: 'Invalid poll submission.' })
     if (!Number.isInteger(rating) || !pollRatings.includes(rating)) {
       return response.status(400).json({ error: 'Please select a star rating.' })
+    }
+    if (typeof message !== 'string' || !message.trim()) {
+      return response.status(400).json({ error: 'Please write a message before submitting.' })
+    }
+    if (message.length > 500) {
+      return response.status(400).json({ error: 'The message must be 500 characters or fewer.' })
     }
 
     const sql = await ensureSchema()
     if (await checkSubmissionLimit(sql, request, response)) return
 
     await sql`
-      INSERT INTO poll_responses ("option", submitted_at)
-      VALUES (${String(rating)}, ${new Date().toISOString()})
+      INSERT INTO poll_responses ("option", personal_message, submitted_at)
+      VALUES (${String(rating)}, ${message.trim()}, ${new Date().toISOString()})
     `
 
     return response.status(201).json({
-      message: 'Rating submitted successfully.',
+      message: 'Message sent successfully.',
       ...await getPollResults(sql),
     })
   } catch (error) {

@@ -31,6 +31,7 @@ export async function ensureSchema() {
           migration_key TEXT
         )
       `
+      await sql`ALTER TABLE poll_responses ADD COLUMN IF NOT EXISTS personal_message TEXT NOT NULL DEFAULT ''`
       await sql`ALTER TABLE poll_responses ADD COLUMN IF NOT EXISTS migration_key TEXT`
       await sql`ALTER TABLE poll_responses DROP CONSTRAINT IF EXISTS poll_responses_option_check`
       await sql`

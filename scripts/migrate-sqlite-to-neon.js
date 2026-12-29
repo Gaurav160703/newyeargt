@@ -22,8 +22,13 @@ try {
 
   if (!tables.includes(table)) throw new Error('No local poll response table was found.')
 
+  const hasPersonalMessage = Boolean(sqlite.prepare(
+    `SELECT 1 FROM pragma_table_info('${table}') WHERE name = 'personal_message'`,
+  ).get())
   rows = sqlite.prepare(`
-    SELECT rowid AS source_response_id, "option", submitted_at
+    SELECT rowid AS source_response_id, "option",
+      ${hasPersonalMessage ? 'personal_message' : "'' AS personal_message"},
+      submitted_at
     FROM "${table}"
     ORDER BY rowid
   `).all()
@@ -45,6 +50,7 @@ const records = rows.map((row) => {
 
   return {
     rating: String(rating),
+    message: typeof row.personal_message === 'string' ? row.personal_message.trim() : '',
     submittedAt: submittedAt.toISOString(),
     migrationKey: `sqlite:${sourceId}:${row.source_response_id}`,
   }
@@ -75,8 +81,8 @@ for (const record of records) {
   }
 
   const result = await sql`
-    INSERT INTO poll_responses ("option", submitted_at, migration_key)
-    VALUES (${record.rating}, ${record.submittedAt}, ${record.migrationKey})
+    INSERT INTO poll_responses ("option", personal_message, submitted_at, migration_key)
+    VALUES (${record.rating}, ${record.message}, ${record.submittedAt}, ${record.migrationKey})
     ON CONFLICT (migration_key) DO NOTHING
     RETURNING response_id
   `

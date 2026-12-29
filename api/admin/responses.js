@@ -33,13 +33,13 @@ export default async function handler(request, response) {
     const sql = await ensureSchema()
     const rows = cursor === null
       ? await sql`
-        SELECT response_id, "option", submitted_at
+        SELECT response_id, "option", personal_message, submitted_at
         FROM poll_responses
         ORDER BY response_id DESC
         LIMIT ${pageSize + 1}
       `
       : await sql`
-        SELECT response_id, "option", submitted_at
+        SELECT response_id, "option", personal_message, submitted_at
         FROM poll_responses
         WHERE response_id < ${cursor}::bigint
         ORDER BY response_id DESC
@@ -50,6 +50,7 @@ export default async function handler(request, response) {
       responseId: String(row.response_id),
       rating: String(row.option),
       isLegacyOption: !/^[1-5]$/.test(String(row.option)),
+      message: row.personal_message,
       submittedAt: new Date(row.submitted_at).toISOString(),
     }))
 

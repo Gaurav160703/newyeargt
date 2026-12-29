@@ -46,8 +46,8 @@ const getSavedOption = database.prepare(
   'SELECT option FROM poll_responses ORDER BY response_id DESC LIMIT 1',
 )
 const saveResponse = database.prepare(`
-  INSERT INTO poll_responses (option, submitted_at)
-  VALUES (?, ?)
+  INSERT INTO poll_responses (option, personal_message, submitted_at)
+  VALUES (?, ?, ?)
 `)
 
 app.disable('x-powered-by')
@@ -92,17 +92,23 @@ app.get('/api/poll/results', (_request, response, next) => {
 })
 
 app.post('/api/poll/submit', (request, response, next) => {
-  const { rating, website = '' } = request.body || {}
+  const { rating, message = '', website = '' } = request.body || {}
 
   if (website) return response.status(400).json({ error: 'Invalid poll submission.' })
   if (!Number.isInteger(rating) || !pollRatings.includes(rating)) {
     return response.status(400).json({ error: 'Please select a star rating.' })
   }
+  if (typeof message !== 'string' || !message.trim()) {
+    return response.status(400).json({ error: 'Please write a message before submitting.' })
+  }
+  if (message.length > 500) {
+    return response.status(400).json({ error: 'The message must be 500 characters or fewer.' })
+  }
 
   try {
-    saveResponse.run(String(rating), new Date().toISOString())
+    saveResponse.run(String(rating), message.trim(), new Date().toISOString())
     return response.status(201).json({
-      message: 'Rating submitted successfully.',
+      message: 'Message sent successfully.',
       ...getResults(),
     })
   } catch (error) {
