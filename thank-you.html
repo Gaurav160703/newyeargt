@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1e8" />
+    <meta name="description" content="A little thank-you after sharing your answer." />
+    <title>Thank You, Tasvee 🩵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --wine: #f4f1e8;
+        --cream: #344649;
+        --pink: #6f978d;
+      }
+
+      * { box-sizing: border-box; }
+      html { min-height: 100%; background: var(--wine); }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        margin: 0;
+        padding: 24px;
+        overflow-x: hidden;
+        color: var(--cream);
+        background:
+          radial-gradient(ellipse at 18% 18%, rgba(127, 157, 136, .16), transparent 38%),
+          radial-gradient(ellipse at 85% 78%, rgba(183, 153, 105, .12), transparent 35%),
+          linear-gradient(135deg, #fffdf8, #f4f1e8 55%, #e8e4d8);
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .heart-field {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .heart {
+        position: absolute;
+        bottom: -40px;
+        color: rgba(92, 130, 116, .32);
+        text-shadow: 0 0 18px rgba(92, 130, 116, .24);
+        animation: drift 12s linear infinite;
+      }
+      .heart:nth-child(1) { left: 10%; font-size: 19px; animation-delay: -2s; }
+      .heart:nth-child(2) { left: 28%; font-size: 13px; animation-delay: -8s; animation-duration: 15s; }
+      .heart:nth-child(3) { left: 73%; font-size: 22px; animation-delay: -5s; }
+      .heart:nth-child(4) { left: 91%; font-size: 16px; animation-delay: -10s; animation-duration: 14s; }
+
+      .thank-you-card {
+        position: relative;
+        width: min(100%, 560px);
+        padding: clamp(32px, 7vw, 58px) clamp(22px, 6vw, 48px);
+        border: 1px solid rgba(111, 151, 141, .24);
+        border-radius: 30px;
+        background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(244,241,232,.76));
+        box-shadow: 0 28px 90px rgba(49,72,75,.14), inset 0 1px 0 rgba(255,255,255,.92);
+        text-align: center;
+        backdrop-filter: blur(14px);
+        animation: arrive .8s cubic-bezier(.2,.7,.2,1) both;
+      }
+      .heart-seal {
+        width: 82px;
+        height: 82px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 23px;
+        border: 1px solid rgba(255,255,255,.82);
+        border-radius: 50%;
+        color: #fffdf8;
+        background: linear-gradient(145deg, #83a397, #5f8074);
+        box-shadow: 0 0 36px rgba(111, 151, 141, .28);
+        font-size: 37px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .thank-you-image {
+        width: min(390px, 82vw);
+        height: min(360px, 78vw);
+        margin: 0 auto 16px;
+        border: 9px solid rgba(255,255,255,.92);
+        border-radius: 26px;
+        object-fit: cover;
+        object-position: center 22%;
+        box-shadow: 0 14px 34px rgba(49,72,75,.16);
+        animation: arrive .9s .12s cubic-bezier(.2,.7,.2,1) both;
+      }
+      .smile-accent {
+        display: block;
+        width: fit-content;
+        margin: 0 auto 12px;
+        font-size: 72px;
+        line-height: 1;
+        animation: smile-bounce 1.8s ease-in-out infinite;
+      }
+      .kicker {
+        margin: 0 0 10px;
+        color: #6a887d;
+        font-family: 'Playfair Display', serif;
+        font-size: 21px;
+      }
+      h1 {
+        margin: 0;
+        color: #31484b;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(36px, 9vw, 54px);
+        font-weight: 500;
+        line-height: 1.15;
+      }
+      h1 span { color: #a8844e; }
+      .confirmation {
+        margin: 19px 0 8px;
+        color: #587268;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .button {
+        min-height: 47px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 20px;
+        border: 1px solid rgba(170,141,98,.3);
+        border-radius: 999px;
+        color: #31484b;
+        background: linear-gradient(120deg, #f8f4e9, #e4d6b8);
+        box-shadow: 0 9px 26px rgba(170, 141, 98, .18);
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform .2s, box-shadow .2s;
+      }
+      .button:hover { transform: translateY(-2px); box-shadow: 0 13px 30px rgba(170,141,98,.26); }
+      .button--secondary {
+        color: var(--cream);
+        background: rgba(111,151,141,.12);
+        box-shadow: none;
+      }
+      @media (max-width: 680px) {
+        body { padding: 14px; }
+        .thank-you-card { width: 100%; border-radius: 22px; }
+        .thank-you-image { height: min(300px, 72vw); }
+        .smile-accent { font-size: clamp(54px, 16vw, 72px); }
+        .actions { flex-direction: column; }
+        .button { width: 100%; }
+      }
+      @media (max-width: 380px) {
+        .thank-you-card { padding: 28px 16px; }
+        .heart-seal { width: 68px; height: 68px; margin-bottom: 18px; font-size: 32px; }
+        .thank-you-image { width: 100%; height: 250px; border-width: 7px; }
+        .kicker { font-size: 18px; }
+        .confirmation { font-size: 13px; }
+      }
+      @keyframes drift {
+        0% { opacity: 0; transform: translateY(0) rotate(-12deg); }
+        12% { opacity: .8; }
+        88% { opacity: .8; }
+        100% { opacity: 0; transform: translateY(-110vh) rotate(18deg); }
+      }
+      @keyframes pulse {
+        50% { transform: scale(1.06); box-shadow: 0 0 48px rgba(111,151,141,.38); }
+      }
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(16px) scale(.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes smile-bounce {
+        0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
+        50% { transform: translateY(-7px) rotate(5deg) scale(1.12); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="heart-field" aria-hidden="true">
+      <span class="heart">♥</span>
+      <span class="heart">♥</span>
+      <span class="heart">♥</span>
+      <span class="heart">♥</span>
+    </div>
+    <main class="thank-you-card">
+      <div class="heart-seal" aria-hidden="true">♥</div>
+      <img class="thank-you-image" src="/27.webp" alt="A special illustrated memory of Tasvee and Gaurav" decoding="async" fetchpriority="high" />
+      <span class="smile-accent" aria-hidden="true">😁</span>
+      <h1>Thank you, <span>Tasvee!</span></h1>
+      <p class="confirmation">Your message was sent successfully. ❤️</p>
+      <nav class="actions" aria-label="Continue browsing">
+        <a class="button" href="/#memories">Back to Our Memories</a>
+        <a class="button button--secondary" href="/important-message.html">Back to My Message</a>
+      </nav>
+    </main>
+  </body>
+</html>

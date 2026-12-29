@@ -1,0 +1,30 @@
+@keyframes floatHeart {
+  0%,100% { transform: translate3d(0,20px,0) rotate(-8deg); opacity:.25; }
+  50% { transform: translate3d(15px,-28px,0) rotate(8deg); opacity:.85; }
+}
+@keyframes openFlap { to { transform: rotateX(180deg); z-index:1; } }
+@keyframes letterRise {
+  55% { transform: translateY(-75px); }
+  100% { transform: translateY(-105px) rotate(-2deg); }
+}
+@keyframes introFadeOut { to { opacity:0; transform:scale(.96); } }
+@keyframes introBackdropIn { from { opacity:0; transform:scale(1.08); } to { opacity:1; transform:scale(1); } }
+@keyframes introContentIn { from { opacity:0; transform:translateY(22px); filter:blur(7px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+@keyframes buttonShine { 0% { transform:translateX(-180%) skewX(-18deg); } 55%,100% { transform:translateX(180%) skewX(-18deg); } }
+@keyframes sparkBurst {
+  0% { opacity:0; transform:translate(0,0) scale(.2) rotate(0); }
+  18% { opacity:1; }
+  100% { opacity:0; transform:translate(var(--spark-x),var(--spark-y)) scale(1) rotate(220deg); }
+}
+
+.intro::before { animation:introBackdropIn 1.2s cubic-bezier(.22,1,.36,1) both; }
+.intro-content { animation:introContentIn 1s .12s cubic-bezier(.22,1,.36,1) both; }
+.intro-kicker { animation:introContentIn .8s .28s cubic-bezier(.22,1,.36,1) both; }
+
+.heart-1 { left:8%; top:12%; }.heart-2 { left:18%; top:72%; animation-delay:-2s; }
+.heart-3 { left:28%; top:20%; animation-delay:-4s; }.heart-4 { left:38%; top:82%; animation-delay:-1s; }
+.heart-5 { left:48%; top:10%; animation-delay:-5s; }.heart-6 { left:58%; top:76%; animation-delay:-3s; }
+.heart-7 { left:68%; top:18%; animation-delay:-6s; }.heart-8 { left:78%; top:70%; animation-delay:-2s; }
+.heart-9 { left:88%; top:28%; animation-delay:-4s; }.heart-10 { left:12%; top:45%; animation-delay:-7s; }
+.heart-11 { left:92%; top:58%; animation-delay:-1s; }.heart-12 { left:72%; top:48%; animation-delay:-5s; }
+.heart-13 { left:32%; top:55%; animation-delay:-3s; }.heart-14 { left:62%; top:32%; animation-delay:-8s; }
