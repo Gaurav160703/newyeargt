@@ -11,15 +11,16 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "framer-motion": "latest",
-    "lucide-react": "latest",
+    "better-sqlite3": "latest",
     "express": "latest",
     "express-rate-limit": "latest",
-    "better-sqlite3": "latest"
+    "framer-motion": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
   },
   "devDependencies": {
     "concurrently": "latest"
