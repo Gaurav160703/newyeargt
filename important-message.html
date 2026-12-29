@@ -236,27 +236,12 @@
         outline-offset: 3px;
       }
       .poll-form { margin-top: 17px; }
-      .poll-message-label {
+      .poll-label {
         display: block;
         margin-bottom: 7px;
         color: rgba(52,70,65,.84);
         font-size: 12px;
       }
-      .poll-message {
-        width: 100%;
-        min-height: 74px;
-        resize: vertical;
-        padding: 11px 13px;
-        border: 1px solid rgba(111,151,141,.28);
-        border-radius: 12px;
-        outline: none;
-        color: #344649;
-        background: rgba(255,255,255,.82);
-        font: inherit;
-        font-size: 13px;
-      }
-      .poll-message:focus { border-color: #6f978d; box-shadow: 0 0 0 3px rgba(111,151,141,.14); }
-      .poll-message::placeholder { color: rgba(70,91,80,.56); }
       .poll-honeypot {
         position: absolute;
         left: -10000px;
@@ -355,7 +340,7 @@
         <h2 id="poll-title">How much do you love Gaurav?</h2>
         <form id="poll-form" class="poll-form">
           <fieldset class="poll-rating">
-            <legend class="poll-message-label">Choose a star</legend>
+            <legend class="poll-label">Choose a star</legend>
             <div class="rating-stars">
               <label class="rating-star" data-filled="false">
                 <input type="radio" name="rating" value="1" aria-label="1 star" required />
@@ -379,11 +364,9 @@
               </label>
             </div>
           </fieldset>
-          <label class="poll-message-label" for="poll-message"><strong>Write something about Gaurav that you like (required)</strong></label>
-          <textarea id="poll-message" class="poll-message" maxlength="500" placeholder="Tell Gaurav what you like about him..." required></textarea>
           <label class="poll-honeypot" aria-hidden="true">Leave this blank<input name="website" tabindex="-1" autocomplete="off" /></label>
           <div class="poll-actions">
-            <button id="poll-submit" class="poll-submit" type="submit" disabled>Submit My Answer</button>
+            <button id="poll-submit" class="poll-submit" type="submit" disabled>Submit My Rating</button>
           </div>
           <p id="poll-feedback" class="poll-feedback" role="status" aria-live="polite"></p>
         </form>

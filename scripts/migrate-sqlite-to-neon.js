@@ -23,7 +23,7 @@ try {
   if (!tables.includes(table)) throw new Error('No local poll response table was found.')
 
   rows = sqlite.prepare(`
-    SELECT rowid AS source_response_id, "option", personal_message, submitted_at
+    SELECT rowid AS source_response_id, "option", submitted_at
     FROM "${table}"
     ORDER BY rowid
   `).all()
@@ -34,7 +34,6 @@ try {
 const sourceId = createHash('sha256').update(databasePath.toLowerCase()).digest('hex')
 const records = rows.map((row) => {
   const rating = typeof row.option === 'string' ? row.option : String(row.option ?? '')
-  const message = typeof row.personal_message === 'string' ? row.personal_message : ''
   const submittedAt = new Date(row.submitted_at)
 
   if (!rating.trim()) {
@@ -46,7 +45,6 @@ const records = rows.map((row) => {
 
   return {
     rating: String(rating),
-    message,
     submittedAt: submittedAt.toISOString(),
     migrationKey: `sqlite:${sourceId}:${row.source_response_id}`,
   }
@@ -67,9 +65,7 @@ for (const record of records) {
   const existing = await sql`
     SELECT response_id
     FROM poll_responses
-    WHERE "option" = ${record.rating}
-      AND personal_message = ${record.message}
-      AND submitted_at = ${record.submittedAt}::timestamptz
+    WHERE migration_key = ${record.migrationKey}
     LIMIT 1
   `
 
@@ -79,8 +75,8 @@ for (const record of records) {
   }
 
   const result = await sql`
-    INSERT INTO poll_responses ("option", personal_message, submitted_at, migration_key)
-    VALUES (${record.rating}, ${record.message}, ${record.submittedAt}, ${record.migrationKey})
+    INSERT INTO poll_responses ("option", submitted_at, migration_key)
+    VALUES (${record.rating}, ${record.submittedAt}, ${record.migrationKey})
     ON CONFLICT (migration_key) DO NOTHING
     RETURNING response_id
   `

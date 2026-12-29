@@ -33,7 +33,6 @@ table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: 12px 10px; border-bottom: 1px solid #e8e1d4; vertical-align: top; }
 th { color: #253b3e; font-size: 13px; white-space: nowrap; }
 td { font-size: 14px; }
-td:nth-child(3) { min-width: 240px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .load-more { display: block; margin: 18px auto 0; }
 
 @media (max-width: 560px) {

@@ -53,7 +53,6 @@ function appendResponse(row) {
   const values = [
     row.responseId,
     row.isLegacyOption ? row.rating : `${row.rating} / 5`,
-    row.message,
     new Date(row.submittedAt).toLocaleString(),
   ]
 

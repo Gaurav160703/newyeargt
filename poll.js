@@ -1,7 +1,6 @@
 const form = document.getElementById('poll-form')
 const submitButton = document.getElementById('poll-submit')
 const feedback = document.getElementById('poll-feedback')
-const messageInput = document.getElementById('poll-message')
 const ratingInputs = [...form.querySelectorAll('input[name="rating"]')]
 const honeypot = form.elements.namedItem('website')
 
@@ -24,7 +23,7 @@ function getUnavailableMessage() {
 }
 
 function updateSubmitButton() {
-  submitButton.textContent = saving ? 'Sending...' : 'Send My Message'
+  submitButton.textContent = saving ? 'Submitting...' : 'Submit My Rating'
   submitButton.disabled = selectedRating === null || saving
 }
 
@@ -36,12 +35,6 @@ ratingInputs.forEach((input) => {
     })
     updateSubmitButton()
   })
-})
-
-messageInput.addEventListener('input', () => {
-  messageInput.setCustomValidity(
-    messageInput.value.trim() ? '' : 'Please write a message before submitting.',
-  )
 })
 
 async function loadResults() {
@@ -73,15 +66,13 @@ form.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         rating: selectedRating,
-        message: messageInput.value.trim(),
         website: honeypot.value,
       }),
     })
     const result = await readJson(response)
 
-    if (!response.ok) throw new Error(result.error || 'Your answer could not be saved.')
+    if (!response.ok) throw new Error(result.error || 'Your rating could not be saved.')
 
-    messageInput.value = ''
     window.location.assign('/thank-you.html')
   } catch (error) {
     feedback.textContent = error instanceof TypeError
