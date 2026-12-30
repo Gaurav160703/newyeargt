@@ -125,6 +125,23 @@
         gap: 12px;
         margin-top: 30px;
       }
+      .song-section {
+        margin-top: 24px;
+        padding: 20px;
+        border: 1px solid rgba(170,141,98,.24);
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(232,228,216,.58));
+      }
+      .song-section h2 {
+        margin: 0 0 14px;
+        color: #31484b;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(18px, 4vw, 23px);
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      .song-section h2 span { color: #a8844e; }
+      .song-section audio { display: block; width: 100%; }
       .button {
         min-height: 47px;
         display: inline-flex;
@@ -161,6 +178,7 @@
         .thank-you-image { width: 100%; height: 250px; border-width: 7px; }
         .kicker { font-size: 18px; }
         .confirmation { font-size: 13px; }
+        .song-section { padding: 16px 12px; }
       }
       @keyframes drift {
         0% { opacity: 0; transform: translateY(0) rotate(-12deg); }
@@ -197,6 +215,13 @@
       <span class="smile-accent" aria-hidden="true">😁</span>
       <h1>Thank you, <span>Tasvee!</span></h1>
       <p class="confirmation">Your rating and message were saved successfully. ❤️</p>
+      <section class="song-section" aria-labelledby="song-title">
+        <h2 id="song-title"><span aria-hidden="true">♫</span> Listen to Gaurav's Favorite Song</h2>
+        <audio controls preload="metadata" aria-label="Gaurav's favorite song">
+          <source src="/33.mp4" type="audio/mp4" />
+          Your browser does not support audio playback.
+        </audio>
+      </section>
       <nav class="actions" aria-label="Continue browsing">
         <a class="button" href="/#memories">Back to Our Memories</a>
         <a class="button button--secondary" href="/important-message.html">Back to My Message</a>

@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronRight, Heart, Camera, Send, Share2 } from 'lucide-react'
+import moonPhoto from './moon-apollo17.jpg'
+import memory31 from './31.png'
+import memory32 from './32.png'
 
 const featuredMemoryCards = [
-  { image: '/2.webp', caption: 'You & Me' },
-  { image: '/3.webp', caption: 'Together Always' },
+  { image: memory31, caption: 'Smiling Together' },
+  { image: memory32, caption: 'A Caring Embrace' },
 ]
 
 const remainingMemoryCards = [
   { image: '/1.webp', caption: 'Our First Trip' },
+  { image: '/2.webp', caption: 'You & Me' },
+  { image: '/3.webp', caption: 'Together Always' },
   ...Array.from({ length: 16 }, (_, index) => index + 4)
     .filter((number) => number !== 5 && number !== 18)
     .map((number) => ({
@@ -40,28 +45,117 @@ const remainingMemoryCards = [
   { image: '/25.webp', caption: 'Our Story Continues' },
 ]
 
+const lanterns = [
+  { color: 'orange', left: 5, size: 46, duration: 22, delay: -12, drift: 46, swing: 7 },
+  { color: 'red', left: 12, size: 32, duration: 19, delay: -4, drift: -34, swing: 5 },
+  { color: 'yellow', left: 19, size: 40, duration: 25, delay: -18, drift: 30, swing: 8 },
+  { color: 'blue', left: 27, size: 28, duration: 18, delay: -9, drift: -48, swing: 6 },
+  { color: 'white', left: 34, size: 36, duration: 23, delay: -2, drift: 42, swing: 5 },
+  { color: 'green', left: 41, size: 50, duration: 28, delay: -20, drift: -38, swing: 9 },
+  { color: 'orange', left: 48, size: 31, duration: 19, delay: -14, drift: 36, swing: 6 },
+  { color: 'red', left: 55, size: 43, duration: 24, delay: -7, drift: -42, swing: 8 },
+  { color: 'white', left: 62, size: 29, duration: 18, delay: -16, drift: 32, swing: 5 },
+  { color: 'yellow', left: 69, size: 47, duration: 26, delay: -5, drift: -34, swing: 7 },
+  { color: 'blue', left: 76, size: 35, duration: 21, delay: -11, drift: 46, swing: 6 },
+  { color: 'green', left: 83, size: 30, duration: 19, delay: -3, drift: -36, swing: 8 },
+  { color: 'orange', left: 90, size: 42, duration: 25, delay: -19, drift: 34, swing: 5 },
+  { color: 'red', left: 97, size: 34, duration: 20, delay: -8, drift: -44, swing: 7 },
+  { color: 'yellow', left: 23, size: 26, duration: 17, delay: -1, drift: 38, swing: 5 },
+  { color: 'white', left: 73, size: 25, duration: 17, delay: -13, drift: -30, swing: 6 },
+  ...Array.from({ length: 16 }, (_, index) => ({
+    color: ['orange', 'red', 'yellow', 'green', 'blue', 'white'][index % 6],
+    left: (index * 29 + 7) % 100,
+    size: 14 + (index % 4) * 2,
+    duration: 20 + (index % 7) * 2,
+    delay: -((index * 1.9) % 24),
+    drift: index % 2 === 0 ? 24 + index : -24 - index,
+    swing: 4 + (index % 4),
+    distant: true,
+  })),
+]
+
+const nightStars = Array.from({ length: 72 }, (_, index) => ({
+  left: `${(index * 73 + (index % 5) * 19 + 11) % 100}%`,
+  top: `${(index * 47 + (index % 7) * 13 + 5) % 100}%`,
+  '--star-size': index % 9 === 0 ? '2px' : '1px',
+  '--star-delay': `${-((index * 1.37) % 8)}s`,
+  '--star-duration': `${5 + (index % 6)}s`,
+  '--star-opacity': index % 8 === 0 ? '.72' : '.38',
+}))
+
+const skySparks = Array.from({ length: 18 }, (_, index) => ({
+  left: `${(index * 47 + 13) % 100}%`,
+  top: `${(index * 67 + 17) % 100}%`,
+  animationDelay: `${-((index * 1.7) % 9)}s`,
+}))
+
+function NightSky() {
+  return (
+    <div className="night-sky" aria-hidden="true">
+      <div className="night-stars">
+        {nightStars.map((star, index) => <span className="night-star" key={index} style={star} />)}
+      </div>
+      <div className="moon-atmosphere" />
+      {/* NASA Apollo 17 full-disc Moon photograph, AS17-152-23311. */}
+      <div className="sky-moon">
+        <img className="moon-photo" src={moonPhoto} alt="" draggable="false" />
+      </div>
+      <span className="night-cloud night-cloud--one" />
+      <span className="night-cloud night-cloud--two" />
+      <span className="night-cloud night-cloud--three" />
+    </div>
+  )
+}
+
+function LanternSky() {
+  return (
+    <div className="lantern-sky" aria-hidden="true">
+      <div className="sky-stars">
+        {skySparks.map((spark, index) => (
+          <span className="sky-spark" key={index} style={spark} />
+        ))}
+      </div>
+      {lanterns.map((lantern, index) => (
+        <span
+          className={`sky-lantern sky-lantern--${lantern.color}${lantern.distant ? ' sky-lantern--distant' : ''}`}
+          key={index}
+          style={{
+            '--lantern-left': `${lantern.left}%`,
+            '--lantern-size': `${lantern.size}px`,
+            '--lantern-height': `${Math.round(lantern.size * 1.42)}px`,
+            '--lantern-duration': `${lantern.duration}s`,
+            '--lantern-delay': `${lantern.delay}s`,
+            '--lantern-drift': `${lantern.drift}px`,
+            '--lantern-swing': `${lantern.swing}deg`,
+          }}
+        >
+          <span className="lantern-paper">
+            <span className="lantern-glow" />
+            <span className="lantern-flame" />
+            <span className="lantern-rim" />
+          </span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function Intro({ onOpen }) {
   const [opening, setOpening] = useState(false)
   const open = () => {
     setOpening(true)
-    window.setTimeout(onOpen, 1250)
+    window.setTimeout(onOpen, 1050)
   }
   return (
-    <motion.div className={`intro compact-intro ${opening ? 'intro--opening' : ''}`} exit={{ opacity: 0 }}>
-      {Array.from({ length: 14 }, (_, i) => <span className={`floating-heart heart-${i + 1}`} key={i}>♥</span>)}
-      {Array.from({ length: 12 }, (_, i) => <span className={`intro-spark intro-spark--${i + 1}`} key={`spark-${i}`} aria-hidden="true" />)}
+    <motion.div className={`intro compact-intro ${opening ? 'intro--opening' : ''}`}>
+      <NightSky />
+      <LanternSky />
       <motion.div className="intro-content" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
-        <span className="intro-kicker">A little surprise for</span>
-        <h1>Hey Tasvee <Heart fill="currentColor" /></h1>
-        <p>I made something special for you...</p>
-        <div className="envelope">
-          <div className="envelope-back" />
-          <motion.div className="envelope-letter"><Heart fill="currentColor" /></motion.div>
-          <div className="envelope-front" />
-          <div className="envelope-flap" />
-        </div>
+        <span className="intro-kicker">A moment just for you</span>
+        <h1>A Little Surprise For You ❤️</h1>
+        <p>Some wishes are too special to keep inside...</p>
         <button className="button button--gold" onClick={open} disabled={opening}>
-          {opening ? 'Opening...' : 'Open Your Surprise ❤️'}
+          {opening ? 'Opening...' : 'Open Your Surprise ✨'}
         </button>
       </motion.div>
     </motion.div>
@@ -107,7 +201,7 @@ function Memories() {
       </div>
       <p className="memory-subtitle">A little gallery of our beautiful moments...</p>
       <div className="featured-memories">
-        {featuredMemoryCards.map((card) => (
+        {featuredMemoryCards.map((card, index) => (
           <motion.button
             className="polaroid polaroid--featured"
             key={card.image}
@@ -116,7 +210,7 @@ function Memories() {
             whileHover={{ y: -6, rotate: 0 }}
             transition={{ type: 'spring', stiffness: 220, damping: 18 }}
           >
-            <img src={card.image} alt={card.caption} decoding="async" fetchPriority="high" />
+            <img src={card.image} alt={card.caption} decoding="async" fetchPriority={index < 2 ? 'high' : 'auto'} loading={index < 2 ? 'eager' : 'lazy'} />
           </motion.button>
         ))}
       </div>
@@ -225,7 +319,7 @@ export default function App() {
         setOpened(true)
       }} />}
       {opened && (
-        <main className="reference-page">
+        <motion.main className="reference-page" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.85, ease: 'easeOut' }}>
           <section className="reference-hero" id="home">
             <Header />
             <img className="hero-photo" src="/2.webp" alt="Tasvee and Gaurav at sunset" decoding="async" fetchPriority="high" />
@@ -263,7 +357,7 @@ export default function App() {
               <a href="#" aria-label="Send"><Send /></a>
             </div>
           </footer>
-        </main>
+        </motion.main>
       )}
     </>
   )
