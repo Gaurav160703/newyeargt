@@ -41,6 +41,7 @@
 
 @media (max-width:680px) {
   .night-star { animation:none; }
+  .lantern-paper, .lantern-flame { animation:none; }
   .intro-content, .intro-kicker { animation:none; }
   .compact-intro .button--gold::after { display:none; }
 }

@@ -170,8 +170,9 @@ img { display: block; max-width: 100%; }
   .moon-atmosphere, .sky-moon { top: 26%; width: clamp(72px, 24vw, 112px); }
   .moon-atmosphere, .sky-moon { filter: none; }
   .night-cloud { display: none; }
-  .night-star:nth-child(n + 25) { display: none; }
-  .lantern-sky, .sky-lantern, .sky-spark { display: none; }
+  .night-star:nth-child(n + 25),
+  .sky-spark:nth-child(n + 7),
+  .sky-lantern:nth-of-type(n + 9) { display: none; }
   .reference-hero { height: auto; min-height: 440px; padding: 98px 20px 18px; }
   .hero-photo { object-position: 58% 55%; }
   .hero-tint { background: linear-gradient(90deg,rgba(32,38,34,.58),rgba(32,38,34,.12)); }
