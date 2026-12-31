@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronRight, Heart, Camera, Send, Share2 } from 'lucide-react'
+import heroPhoto from './2.webp'
 import moonPhoto from './moon-apollo17.jpg'
 import memory31 from './31.webp'
 import memory32 from './32.webp'
@@ -12,7 +13,7 @@ const featuredMemoryCards = [
 
 const remainingMemoryCards = [
   { image: '/1.webp', caption: 'Our First Trip' },
-  { image: '/2.webp', caption: 'You & Me' },
+  { image: heroPhoto, caption: 'You & Me' },
   { image: '/3.webp', caption: 'Together Always' },
   ...Array.from({ length: 16 }, (_, index) => index + 4)
     .filter((number) => number !== 5 && number !== 18)
@@ -140,14 +141,21 @@ function LanternSky() {
   )
 }
 
-function Intro({ onOpen }) {
+function Intro({ onOpen, onClose }) {
   const [opening, setOpening] = useState(false)
   const open = () => {
     setOpening(true)
-    window.setTimeout(onOpen, 1050)
+    onOpen()
   }
   return (
-    <motion.div className={`intro compact-intro ${opening ? 'intro--opening' : ''}`}>
+    <motion.div
+      className={`intro compact-intro ${opening ? 'intro--opening' : ''}`}
+      onAnimationEnd={(event) => {
+        if (opening && event.target === event.currentTarget && event.animationName === 'introFadeOut') {
+          onClose()
+        }
+      }}
+    >
       <NightSky />
       <LanternSky />
       <motion.div className="intro-content" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
@@ -303,6 +311,7 @@ function LowerSection() {
 
 export default function App() {
   const [opened, setOpened] = useState(() => sessionStorage.getItem('tasvee-intro-opened') === 'true')
+  const [introVisible, setIntroVisible] = useState(() => sessionStorage.getItem('tasvee-intro-opened') !== 'true')
 
   useEffect(() => {
     if (!opened || !window.location.hash) return undefined
@@ -314,15 +323,15 @@ export default function App() {
 
   return (
     <>
-      {!opened && <Intro onOpen={() => {
+      {introVisible && <Intro onOpen={() => {
         sessionStorage.setItem('tasvee-intro-opened', 'true')
         setOpened(true)
-      }} />}
+      }} onClose={() => setIntroVisible(false)} />}
       {opened && (
         <motion.main className="reference-page" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.85, ease: 'easeOut' }}>
           <section className="reference-hero" id="home">
             <Header />
-            <img className="hero-photo" src="/2.webp" alt="Tasvee and Gaurav at sunset" decoding="async" fetchPriority="high" />
+            <img className="hero-photo" src={heroPhoto} alt="Tasvee and Gaurav at sunset" decoding="async" fetchPriority="high" />
             <div className="hero-tint" />
             <motion.div className="hero-copy" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1 }}>
               <p>To My Amazing Partner <Heart className="hero-partner-heart" fill="currentColor" /></p>
