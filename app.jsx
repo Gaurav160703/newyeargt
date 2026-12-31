@@ -242,6 +242,14 @@ function Memories() {
 
 function PhotoGallery() {
   const [selected, setSelected] = useState(null)
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 680px)').matches)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 680px)')
+    const updateIsMobile = () => setIsMobile(mediaQuery.matches)
+    mediaQuery.addEventListener('change', updateIsMobile)
+    return () => mediaQuery.removeEventListener('change', updateIsMobile)
+  }, [])
 
   useEffect(() => {
     if (!selected) return
@@ -266,14 +274,14 @@ function PhotoGallery() {
             className={`full-memory-card full-memory-card--${(index % 5) + 1}`}
             key={card.image}
             onClick={() => setSelected(card.image)}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: (index % 4) * 0.06 }}
+            initial={isMobile ? false : { opacity: 0, y: 24 }}
+            whileInView={isMobile ? undefined : { opacity: 1, y: 0 }}
+            viewport={isMobile ? undefined : { once: true, amount: 0.15 }}
+            transition={isMobile ? undefined : { duration: 0.45, delay: (index % 4) * 0.06 }}
             aria-label={`Open ${card.caption}`}
           >
             <div className="full-memory-image">
-              <img src={card.image} alt={card.caption} loading="lazy" decoding="async" />
+              <img src={card.image} alt={card.caption} loading="lazy" decoding="async" fetchPriority="low" />
             </div>
           </motion.button>
         ))}

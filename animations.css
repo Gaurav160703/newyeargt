@@ -40,5 +40,7 @@
 .intro--opening .intro-content { animation:introFadeOut .5s .18s ease-in forwards; }
 
 @media (max-width:680px) {
-  .lantern-paper, .lantern-flame { animation:none; }
+  .night-star { animation:none; }
+  .intro-content, .intro-kicker { animation:none; }
+  .compact-intro .button--gold::after { display:none; }
 }
