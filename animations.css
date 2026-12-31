@@ -38,3 +38,7 @@
 .sky-spark { animation:sparkTwinkle 4.4s ease-in-out infinite; }
 .intro--opening { animation:introFadeOut .72s .3s ease-in forwards; pointer-events:none; }
 .intro--opening .intro-content { animation:introFadeOut .5s .18s ease-in forwards; }
+
+@media (max-width:680px) {
+  .lantern-paper, .lantern-flame { animation:none; }
+}
