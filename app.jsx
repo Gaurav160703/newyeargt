@@ -295,14 +295,17 @@ function LowerSection() {
     <section className="lower-section" id="message">
       <div className="message-card">
         <div>
-          <h2>A Few Words From My Heart, Tasvee 🩵</h2>
-          <p>I don't know what your heart will decide,<br />
-            But I'll respect your choice, whatever it might be.<br /><br />
-            If our paths separate, I'll cherish what we had,<br />
-            And never regret the beautiful memories we shared.<br /><br />
-            No anger, no complaints, no hard feelings,<br />
-            Just genuine love and respect, whatever the ending.</p>
-          <strong>— Gaurav 🩵</strong>
+          <h2>Happy New Year! 😅✨</h2>
+          <p>
+            I hope 2027 brings you lots of happiness, peace, success, and beautiful moments. May all your dreams come true, and may you always have reasons to smile.
+            <br /><br />
+            I hope this year brings you new opportunities, good health, and everything your heart wishes for.
+            <br /><br />
+            And one small wish from my side… I hope you find a little time for me too 😅, even with your busy schedule. Sometimes, a little time and a simple conversation with you mean a lot. ❤️
+            <br /><br />
+            Take care, keep smiling, and have a wonderful year ahead!
+          </p>
+          <strong>Wishing you a very Happy New Year 2027🩵</strong>
         </div>
       </div>
     </section>
