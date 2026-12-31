@@ -295,7 +295,7 @@ function LowerSection() {
     <section className="lower-section" id="message">
       <div className="message-card">
         <div>
-          <h2>Happy New Year! 😅✨</h2>
+          <h2>Happy New Year! 🩵✨</h2>
           <p>
             I hope 2027 brings you lots of happiness, peace, success, and beautiful moments. May all your dreams come true, and may you always have reasons to smile.
             <br /><br />
@@ -305,7 +305,7 @@ function LowerSection() {
             <br /><br />
             Take care, keep smiling, and have a wonderful year ahead!
           </p>
-          <strong>Wishing you a very Happy New Year 2027🩵</strong>
+          <strong>Wishing you a very Happy New Year 2027 🩵</strong>
         </div>
       </div>
     </section>
