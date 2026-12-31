@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronRight, Heart, Camera, Send, Share2 } from 'lucide-react'
 import moonPhoto from './moon-apollo17.jpg'
-import memory31 from './31.png'
-import memory32 from './32.png'
+import memory31 from './31.webp'
+import memory32 from './32.webp'
 
 const featuredMemoryCards = [
   { image: memory31, caption: 'Smiling Together' },
@@ -210,7 +210,7 @@ function Memories() {
             whileHover={{ y: -6, rotate: 0 }}
             transition={{ type: 'spring', stiffness: 220, damping: 18 }}
           >
-            <img src={card.image} alt={card.caption} decoding="async" fetchPriority={index < 2 ? 'high' : 'auto'} loading={index < 2 ? 'eager' : 'lazy'} />
+            <img src={card.image} alt={card.caption} width="1024" height="1536" decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} loading="eager" />
           </motion.button>
         ))}
       </div>
